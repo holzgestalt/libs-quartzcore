@@ -1,0 +1,47 @@
+--- a/Source/opal/OpalSurface.m
++++ b/Source/opal/OpalSurface.m
+@@ -95,6 +95,12 @@
+         }
+     }
+
++  if (ctx && _gsWindowDevice == NULL)
++    {
++      _backingCGContext = CGContextRetain(ctx);
++      return;
++    }
++
+   if (ctx)
+     {
+       // Client supplied a ready-made CGContext.  Treat it as the x11
+@@ -195,6 +201,13 @@
+   return self;
+ }
+
++- (void) dealloc
++{
++  if (_gsWindowDevice == NULL && _backingCGContext != NULL)
++    CGContextRelease(_backingCGContext);
++  [super dealloc];
++}
++
+ - (void *) device
+ {
+   return _gsWindowDevice;
+--- a/Source/opal/OpalGState.m
++++ b/Source/opal/OpalGState.m
+@@ -1195,8 +1195,13 @@
+   NSDebugLLog(@"OpalGState", @"%p (%@): %s - %@ %d %d", self, [self class], __PRETTY_FUNCTION__, opalSurface, x, y);
+
+   ASSIGN(_opalSurface, opalSurface);
+-  [self setOffset: NSMakePoint(x, y)];
+-  [self DPSinitgraphics];
++  if ([opalSurface device] == NULL)
++    [super setOffset: NSMakePoint(x, y)];
++  else
++    {
++      [self setOffset: NSMakePoint(x, y)];
++      [self DPSinitgraphics];
++    }
+ }
+
+ - (void) GSCurrentSurface: (OpalSurface **)surface
