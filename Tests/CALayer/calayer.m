@@ -57,6 +57,16 @@ int main(int argc, char ** argv)
   CALayerTestSubclass *testLayer = [CALayerTestSubclass layer];
   //////////////////////////
 
+  PASS(testLayer.cornerRadius == 0.0,
+    "Corner radius defaults to zero");
+  testLayer.cornerRadius = 4.5;
+  PASS(testLayer.cornerRadius == 4.5,
+    "Corner radius is stored on the layer");
+  CALayer *layerCopy = [[CALayer alloc] initWithLayer: testLayer];
+  PASS(layerCopy.cornerRadius == 4.5,
+    "A layer copy preserves its corner radius");
+  [layerCopy release];
+
   NSString *expectedString = @"Testing object.";
   [testLayer setDynamicPropertyStringObject: @"Testing object."];
   PASS([testLayer dynamicPropertyStringObject] == expectedString,

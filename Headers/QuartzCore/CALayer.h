@@ -86,6 +86,7 @@ extern NSString *const kCATransition;
   BOOL _opaque;
   BOOL _geometryFlipped;
   CGColorRef _backgroundColor;
+  CGFloat _cornerRadius;
   BOOL _masksToBounds;
   CGRect _contentsRect;
   BOOL _hidden;
@@ -159,6 +160,7 @@ extern NSString *const kCATransition;
 
 @property (assign,getter=isGeometryFlipped) BOOL geometryFlipped; /* not supported yet */
 @property (nonatomic, assign)        CGColorRef backgroundColor; /* retained by CG */
+@property (assign)                   CGFloat cornerRadius; /* rendering support is optional */
 @property (assign)                   BOOL masksToBounds;
 @property (assign)                   CGRect contentsRect;
 @property (assign,getter=isHidden)   BOOL hidden;

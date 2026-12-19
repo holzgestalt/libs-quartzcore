@@ -122,6 +122,7 @@ CALayerApplyAbout(CGAffineTransform t, CGPoint p, CGPoint pivot)
 @synthesize style=_style;
 @synthesize borderColor=_borderColor;
 @synthesize contentsScale=_contentsScale;
+@synthesize cornerRadius=_cornerRadius;
 
 @synthesize shadowColor=_shadowColor;
 @synthesize shadowOffset=_shadowOffset;
@@ -262,6 +263,10 @@ CALayerApplyAbout(CGAffineTransform t, CGPoint p, CGPoint pivot)
     {
       return [NSNumber numberWithFloat: 1.0];
     }
+  if ([key isEqualToString: @"cornerRadius"])
+    {
+      return [NSNumber numberWithDouble: 0.0];
+    }
   if ([key isEqualToString: @"contentsRect"])
     {
       CGRect rect = CGRectMake(0.0, 0.0, 1.0, 1.0);
@@ -339,7 +344,7 @@ CALayerApplyAbout(CGAffineTransform t, CGPoint p, CGPoint pivot)
       static NSString * keys[] = {
         @"anchorPoint", @"transform", @"sublayerTransform",
         @"opacity", @"delegate", @"contentsRect", @"shouldRasterize",
-        @"backgroundColor", @"borderColor", @"contentsScale",
+        @"backgroundColor", @"borderColor", @"contentsScale", @"cornerRadius",
         @"contentsGravity",
 
         @"beginTime", @"duration", @"speed", @"autoreverses",
@@ -443,6 +448,7 @@ CALayerApplyAbout(CGAffineTransform t, CGPoint p, CGPoint pivot)
       [self setBackgroundColor: [layer backgroundColor]];
       [self setBorderColor: [layer borderColor]];
       [self setContentsScale: [layer contentsScale]];
+      [self setCornerRadius: [layer cornerRadius]];
       [self setMasksToBounds: [layer masksToBounds]];
       [self setContentsRect: [layer contentsRect]];
       [self setHidden: [layer isHidden]];
